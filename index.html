@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>RideFlow</title>
+    <link rel="preconnect" href="https://unpkg.com" />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <header class="top-nav glass-panel">
+        <div class="brand">
+          <div class="brand-icon">R</div>
+          <span>RideFlow</span>
+        </div>
+        <button id="locationButton" class="location-pill">Newbury Park, CA</button>
+        <div class="nav-actions">
+          <button id="searchButton" class="icon-btn" aria-label="Refresh trails">⌕</button>
+          <button id="openFiltersBtn" class="icon-btn" aria-label="Open filters">☰</button>
+        </div>
+      </header>
+
+      <main class="view-stack" id="viewStack">
+        <section id="gridView" class="screen active" aria-label="Trail grid">
+          <div class="view-switcher glass-panel">
+            <button id="gridToggle" class="switch-btn active">Grid</button>
+            <button id="mapToggle" class="switch-btn">Map</button>
+          </div>
+          <div id="statusBanner" class="status-banner hidden">
+            <span id="statusText"></span>
+            <button id="statusRetryBtn" class="status-retry hidden">Retry</button>
+          </div>
+          <section id="debugPanel" class="debug-panel hidden"></section>
+          <div id="trailGrid" class="trail-grid"></div>
+        </section>
+
+        <section id="mapView" class="screen" aria-label="Map view">
+          <div class="map-frame glass-panel">
+            <div id="map"></div>
+          </div>
+        </section>
+
+        <section id="detailView" class="screen detail-screen" aria-label="Trail detail">
+          <button id="backBtn" class="back-btn">← Back</button>
+          <article id="detailContent" class="detail-content glass-panel"></article>
+        </section>
+      </main>
+
+      <div id="filtersModal" class="modal hidden" role="dialog" aria-modal="true">
+        <div class="modal-backdrop" id="closeFiltersBackdrop"></div>
+        <div class="modal-sheet glass-panel">
+          <div class="sheet-head">
+            <h2>Filters</h2>
+            <button id="closeFiltersBtn" class="icon-btn" type="button">✕</button>
+          </div>
+          <form id="filtersForm">
+            <fieldset>
+              <legend>Ride Type</legend>
+              <div class="segmented">
+                <label><input type="radio" name="rideType" value="flow" checked /> Flow</label>
+                <label><input type="radio" name="rideType" value="tech" /> Tech</label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Bike Type</legend>
+              <div class="chip-grid">
+                <label><input type="radio" name="bikeType" value="hardtail" checked />Hardtail</label>
+                <label><input type="radio" name="bikeType" value="full_suspension" />Full Suspension</label>
+                <label><input type="radio" name="bikeType" value="downhill" />Downhill</label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Difficulty</legend>
+              <div class="chip-grid">
+                <label><input type="checkbox" name="difficulty" value="easy" checked />Easy</label>
+                <label><input type="checkbox" name="difficulty" value="moderate" checked />Moderate</label>
+                <label><input type="checkbox" name="difficulty" value="advanced" checked />Advanced</label>
+                <label><input type="checkbox" name="difficulty" value="expert" checked />Expert</label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Distance (mi)</legend>
+              <input id="distanceRange" name="distance" type="range" min="2" max="35" value="35" />
+              <output id="distanceValue">≤ 35</output>
+            </fieldset>
+            <fieldset>
+              <legend>Elevation Gain (ft)</legend>
+              <input id="elevationRange" name="elevation" type="range" min="200" max="5000" value="5000" />
+              <output id="elevationValue">≤ 5000</output>
+            </fieldset>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="app.js" type="module"></script>
+  </body>
+</html>
